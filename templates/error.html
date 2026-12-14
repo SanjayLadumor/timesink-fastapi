@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Error {{ status_code | default('Alert') }} - TimeSink{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto my-12 bg-[#11192E]/90 p-8 rounded-2xl border border-slate-800 text-center shadow-lg shadow-black/25">
+    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 mb-4 font-bold text-lg">
+        !
+    </div>
+    
+    <h1 class="text-3xl font-extrabold text-slate-50 mb-2">
+        {{ status_code | default("Error") }}
+    </h1>
+    
+    <p class="text-slate-300 text-sm mb-6">
+        {{ message | default("Something went wrong. Please try again.") }}
+    </p>
+
+    <a href="/" class="inline-block bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white text-sm font-semibold px-5 py-2 rounded-xl shadow-sm shadow-cyan-500/20 transition">
+        Return Home
+    </a>
+</div>
+{% endblock %}

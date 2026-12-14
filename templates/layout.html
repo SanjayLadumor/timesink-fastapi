@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TimeSink{% endblock %}</title>
+    <link rel="icon" type="image/png" href="/media/AppLogo.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#090E1A] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/50 via-[#090E1A] to-[#050811] text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+    <header class="bg-[#0D1326]/85 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-10">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <a href="/" class="text-lg font-bold tracking-tight flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-cyan-400/40 group-hover:ring-lime-400/70 transition shadow-md shadow-violet-950/50 flex-shrink-0 bg-[#0D1326]">
+                    <img src="/media/AppLogo.png" alt="TimeSink Logo" class="w-full h-full object-cover scale-[1.24]">
+                </span>
+                <span class="bg-gradient-to-r from-lime-300 via-cyan-300 to-violet-400 bg-clip-text text-transparent">
+                    TimeSink
+                </span>
+            </a>
+            <div id="navAuthArea" class="text-xs font-medium flex items-center">
+                <div id="authLoggedOut" class="flex items-center space-x-2.5">
+                    <button type="button" id="openRegisterBtn" onclick="openRegisterModal()"
+                        class="text-slate-300 hover:text-white hover:bg-slate-800/80 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Register
+                    </button>
+                    <button type="button" id="openLoginBtn" onclick="openLoginModal()"
+                        class="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold px-3.5 py-1.5 rounded-lg shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        Login
+                    </button>
+                </div>
+                <div id="authLoggedIn" class="hidden flex items-center space-x-3">
+                    <a id="navUserLink" href="/"
+                        class="flex items-center gap-2 bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 px-2.5 py-1 rounded-full text-slate-200 hover:text-white transition">
+                        <img id="navUserAvatar" src="/static/profile_pics/default.jpg" alt="Profile"
+                            class="w-5 h-5 rounded-full object-cover ring-1 ring-cyan-400/40">
+                        <span id="navUsername" class="font-semibold"></span>
+                    </a>
+                    <button type="button" id="logoutBtn" onclick="logout()"
+                        class="text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 bg-slate-900/60 hover:bg-slate-800 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 sm:px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-800/80 bg-[#0B1020] text-center py-4 text-xs text-slate-400">
+        <p>&copy; TimeSink &middot; Developed by Sanjay Ladumor for FUN</p>
+    </footer>
+
+    <!-- ==================== LOGIN MODAL ==================== -->
+    <div id="loginModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity">
+        <div onclick="event.stopPropagation()"
+            class="bg-[#11192E] w-full max-w-md rounded-2xl border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            <div class="bg-[#0B1020] border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50"></span>
+                    Login to TimeSink
+                </h2>
+                <button type="button" onclick="closeLoginModal()"
+                    class="text-slate-400 hover:text-white text-xl leading-none font-bold cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <form id="loginForm" class="p-6 space-y-4">
+                <div id="loginInfoBox"
+                    class="hidden bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs px-3.5 py-2.5 rounded-xl">
+                </div>
+                <div id="loginErrorBox"
+                    class="hidden bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5 rounded-xl">
+                </div>
+
+                <div>
+                    <label for="loginEmail"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Email <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="email" id="loginEmail" name="email" required autocomplete="email"
+                        placeholder="you@example.com"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label for="loginPassword"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Password <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
+                        placeholder="Enter your password"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+                    <span>Don't have an account?
+                        <button type="button" onclick="switchToRegister()"
+                            class="text-cyan-400 hover:text-cyan-300 hover:underline font-semibold cursor-pointer">
+                            Register
+                        </button>
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeLoginModal()"
+                        class="px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="loginSubmitBtn"
+                        class="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-lime-400 to-cyan-400 hover:from-lime-300 hover:to-cyan-300 rounded-xl shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== REGISTER MODAL ==================== -->
+    <div id="registerModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity">
+        <div onclick="event.stopPropagation()"
+            class="bg-[#11192E] w-full max-w-md rounded-2xl border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            <div class="bg-[#0B1020] border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-sm shadow-violet-400/50"></span>
+                    Create TimeSink Account
+                </h2>
+                <button type="button" onclick="closeRegisterModal()"
+                    class="text-slate-400 hover:text-white text-xl leading-none font-bold cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <form id="registerForm" class="p-6 space-y-4">
+                <div id="registerErrorBox"
+                    class="hidden bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5 rounded-xl">
+                </div>
+
+                <div>
+                    <label for="registerUsername"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Username <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="text" id="registerUsername" name="username" required minlength="1" maxlength="50"
+                        autocomplete="username" placeholder="johndoe"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label for="registerEmail"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Email <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="email" id="registerEmail" name="email" required maxlength="120"
+                        autocomplete="email" placeholder="you@example.com"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label for="registerPassword"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Password <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="password" id="registerPassword" name="password" required minlength="8"
+                        autocomplete="new-password" placeholder="At least 8 characters"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label for="registerConfirmPassword"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Confirm Password <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="password" id="registerConfirmPassword" name="confirm_password" required minlength="8"
+                        autocomplete="new-password" placeholder="Re-enter password"
+                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+                    <span>Already have an account?
+                        <button type="button" onclick="switchToLogin()"
+                            class="text-cyan-400 hover:text-cyan-300 hover:underline font-semibold cursor-pointer">
+                            Login
+                        </button>
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeRegisterModal()"
+                        class="px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="registerSubmitBtn"
+                        class="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 rounded-xl shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        Register
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const AUTH_TOKEN_KEY = "access_token";
+        window.currentUser = null;
+        let pendingAuthCallback = null;
+
+        const loginModal = document.getElementById("loginModal");
+        const registerModal = document.getElementById("registerModal");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const loginErrorBox = document.getElementById("loginErrorBox");
+        const loginInfoBox = document.getElementById("loginInfoBox");
+        const registerErrorBox = document.getElementById("registerErrorBox");
+        const authLoggedOutEl = document.getElementById("authLoggedOut");
+        const authLoggedInEl = document.getElementById("authLoggedIn");
+
+        function getAuthToken() {
+            return localStorage.getItem(AUTH_TOKEN_KEY);
+        }
+
+        function setAuthToken(token) {
+            localStorage.setItem(AUTH_TOKEN_KEY, token);
+        }
+
+        function clearAuthToken() {
+            localStorage.removeItem(AUTH_TOKEN_KEY);
+        }
+
+        function extractErrorMessage(errData, fallback) {
+            if (!errData) return fallback;
+            if (Array.isArray(errData.detail) && errData.detail.length > 0) {
+                return errData.detail[0]?.msg || fallback;
+            }
+            if (typeof errData.detail === "string" && errData.detail.trim()) {
+                return errData.detail;
+            }
+            return fallback;
+        }
+
+        function openLoginModal(infoMessage = "", onSuccess = null) {
+            closeRegisterModal(false);
+            pendingAuthCallback = typeof onSuccess === "function" ? onSuccess : null;
+            loginErrorBox.classList.add("hidden");
+            if (infoMessage) {
+                loginInfoBox.textContent = infoMessage;
+                loginInfoBox.classList.remove("hidden");
+            } else {
+                loginInfoBox.classList.add("hidden");
+            }
+            loginModal.classList.remove("hidden");
+            loginModal.classList.add("flex");
+            setTimeout(() => document.getElementById("loginEmail").focus(), 50);
+        }
+
+        function closeLoginModal(clearPending = true) {
+            loginModal.classList.add("hidden");
+            loginModal.classList.remove("flex");
+            loginForm.reset();
+            loginErrorBox.classList.add("hidden");
+            loginInfoBox.classList.add("hidden");
+            if (clearPending) {
+                pendingAuthCallback = null;
+            }
+        }
+
+        function openRegisterModal(onSuccess = null) {
+            closeLoginModal(false);
+            if (typeof onSuccess === "function") {
+                pendingAuthCallback = onSuccess;
+            }
+            registerErrorBox.classList.add("hidden");
+            registerModal.classList.remove("hidden");
+            registerModal.classList.add("flex");
+            setTimeout(() => document.getElementById("registerUsername").focus(), 50);
+        }
+
+        function closeRegisterModal(clearPending = true) {
+            registerModal.classList.add("hidden");
+            registerModal.classList.remove("flex");
+            registerForm.reset();
+            registerErrorBox.classList.add("hidden");
+            if (clearPending) {
+                pendingAuthCallback = null;
+            }
+        }
+
+        function switchToRegister() {
+            const cb = pendingAuthCallback;
+            openRegisterModal(cb);
+        }
+
+        function switchToLogin() {
+            const cb = pendingAuthCallback;
+            openLoginModal("", cb);
+        }
+
+        loginModal.addEventListener("click", () => closeLoginModal());
+        registerModal.addEventListener("click", () => closeRegisterModal());
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (!loginModal.classList.contains("hidden")) closeLoginModal();
+                if (!registerModal.classList.contains("hidden")) closeRegisterModal();
+            }
+        });
+
+        function renderAuthHeader(user) {
+            if (user) {
+                document.getElementById("navUsername").textContent = user.username;
+                document.getElementById("navUserAvatar").src = user.image_path || "/static/profile_pics/default.jpg";
+                document.getElementById("navUserLink").href = `/users/${user.id}/posts`;
+                authLoggedOutEl.classList.add("hidden");
+                authLoggedInEl.classList.remove("hidden");
+            } else {
+                authLoggedInEl.classList.add("hidden");
+                authLoggedOutEl.classList.remove("hidden");
+            }
+        }
+
+        function updatePostActionVisibility() {
+            const actionGroups = document.querySelectorAll("[data-post-actions][data-author-id]");
+            actionGroups.forEach((group) => {
+                const authorId = Number(group.dataset.authorId);
+                if (window.currentUser && window.currentUser.id === authorId) {
+                    group.classList.remove("hidden");
+                } else {
+                    group.classList.add("hidden");
+                }
+            });
+        }
+
+        async function syncAuthState() {
+            const token = getAuthToken();
+            if (!token) {
+                window.currentUser = null;
+                renderAuthHeader(null);
+                updatePostActionVisibility();
+                window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: null } }));
+                return null;
+            }
+
+            try {
+                const response = await fetch("/api/users/me", {
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const user = await response.json();
+                    window.currentUser = user;
+                    renderAuthHeader(user);
+                    updatePostActionVisibility();
+                    window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user } }));
+                    return user;
+                }
+            } catch (err) {
+                // Network error; fall back to logged-out state for UI safety
+            }
+
+            clearAuthToken();
+            window.currentUser = null;
+            renderAuthHeader(null);
+            updatePostActionVisibility();
+            window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: null } }));
+            return null;
+        }
+
+        async function loginWithCredentials(email, password) {
+            const body = new URLSearchParams({
+                username: email,
+                password: password
+            });
+            const response = await fetch("/api/users/token", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: body.toString()
+            });
+            if (!response.ok) {
+                const errData = await response.json().catch(() => null);
+                throw new Error(extractErrorMessage(errData, "Invalid email or password."));
+            }
+            const tokenData = await response.json();
+            setAuthToken(tokenData.access_token);
+            return await syncAuthState();
+        }
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById("loginSubmitBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Logging in...";
+            loginErrorBox.classList.add("hidden");
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+                const user = await loginWithCredentials(email, password);
+                const cb = pendingAuthCallback;
+                closeLoginModal(true);
+                if (cb && user) cb(user);
+            } catch (err) {
+                loginErrorBox.textContent = err.message || "Login failed. Please try again.";
+                loginErrorBox.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Login";
+            }
+        });
+
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById("registerSubmitBtn");
+            registerErrorBox.classList.add("hidden");
+
+            const username = document.getElementById("registerUsername").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const password = document.getElementById("registerPassword").value;
+            const confirmPassword = document.getElementById("registerConfirmPassword").value;
+
+            if (password.length < 8) {
+                registerErrorBox.textContent = "Password must be at least 8 characters long.";
+                registerErrorBox.classList.remove("hidden");
+                return;
+            }
+            if (password !== confirmPassword) {
+                registerErrorBox.textContent = "Passwords do not match.";
+                registerErrorBox.classList.remove("hidden");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Creating account...";
+
+            try {
+                const response = await fetch("/api/users/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => null);
+                    registerErrorBox.textContent = extractErrorMessage(errData, "Registration failed.");
+                    registerErrorBox.classList.remove("hidden");
+                    return;
+                }
+
+                // Automatically log in the newly registered user
+                const user = await loginWithCredentials(email, password);
+                const cb = pendingAuthCallback;
+                closeRegisterModal(true);
+                if (cb && user) cb(user);
+            } catch (err) {
+                registerErrorBox.textContent = err.message || "Network error during registration.";
+                registerErrorBox.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Register";
+            }
+        });
+
+        function logout() {
+            clearAuthToken();
+            window.currentUser = null;
+            renderAuthHeader(null);
+            updatePostActionVisibility();
+            window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: null } }));
+        }
+
+        async function deletePost(postId) {
+            const token = getAuthToken();
+            if (!token || !window.currentUser) {
+                openLoginModal("Please log in to delete your post.");
+                return;
+            }
+            if (!confirm("Are you sure you want to delete this post?")) return;
+
+            try {
+                const response = await fetch(`/api/posts/${postId}/delete`, {
+                    method: "DELETE",
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    // If currently viewing the single post page, go back to home; otherwise reload
+                    if (window.location.pathname === `/posts/${postId}`) {
+                        window.location.href = "/";
+                    } else {
+                        window.location.reload();
+                    }
+                } else if (response.status === 401) {
+                    await syncAuthState();
+                    openLoginModal("Your session expired. Please log in again.");
+                } else {
+                    const errData = await response.json().catch(() => null);
+                    alert(extractErrorMessage(errData, "Failed to delete post."));
+                }
+            } catch (err) {
+                alert("Network error while deleting post.");
+            }
+        }
+
+        window.authReadyPromise = syncAuthState();
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block title %}Posts by {{ user.username }} - TimeSink{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Back to feed -->
+    <a href="/" class="inline-flex items-center text-sm text-cyan-400 hover:text-cyan-300 font-medium transition">
+        &larr; Back to all posts
+    </a>
+
+    <!-- Author Profile Header -->
+    <div
+        class="bg-[#11192E]/90 p-6 rounded-2xl border border-slate-800 shadow-lg shadow-black/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center space-x-4">
+            <div
+                class="w-14 h-14 rounded-full bg-slate-800 ring-2 ring-cyan-400/40 text-slate-200 font-semibold flex items-center justify-center uppercase text-xs overflow-hidden flex-shrink-0">
+                <img class="w-full h-full object-cover" src="{{ user.image_path }}" loading="lazy">
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-50">{{ user.username }}</h1>
+                <p class="text-xs text-slate-400 mt-0.5">
+                    {{ posts|length }} {% if posts|length == 1 %}post{% else %}posts{% endif %} published
+                </p>
+            </div>
+        </div>
+        <a href="/?create=1"
+            class="bg-gradient-to-r from-lime-400 to-cyan-400 hover:from-lime-300 hover:to-cyan-300 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl shadow-sm shadow-cyan-500/20 transition">
+            + New Post
+        </a>
+    </div>
+
+    <!-- User's Post List -->
+    <div class="space-y-4">
+        {% if posts %}
+        {% for post in posts %}
+        <article class="bg-[#11192E]/90 p-6 rounded-2xl border border-slate-800 shadow-lg shadow-black/20 hover:border-violet-500/40 transition">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2.5">
+                <span>Post <strong class="text-cyan-300 font-mono">#{{ post.id }}</strong></span>
+                <span class="font-mono text-[11px]">{{ post.date_posted.strftime("%B %d, %Y") }}</span>
+            </div>
+
+            <h2 class="text-lg font-bold text-slate-50 mb-2">
+                <a href="/posts/{{ post.id }}" class="hover:text-cyan-300 transition">
+                    {{ post.title }}
+                </a>
+            </h2>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                {{ post.content }}
+            </p>
+
+            <div class="flex items-center justify-between text-xs pt-3.5 border-t border-slate-800/80">
+                <a href="/posts/{{ post.id }}" class="text-cyan-400 hover:text-cyan-300 font-medium transition">
+                    View full post &rarr;
+                </a>
+                <div class="hidden flex items-center space-x-3 text-slate-400" data-post-actions data-author-id="{{ post.author.id }}">
+                    <a href="/posts/{{ post.id }}/edit" class="hover:text-slate-100 transition">
+                        Edit
+                    </a>
+                    <button type="button" data-post-id="{{ post.id }}" onclick="deletePost(this.dataset.postId)"
+                        class="text-slate-400 hover:text-rose-400 transition cursor-pointer">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+        {% else %}
+        <div class="text-center py-12 bg-[#11192E]/70 rounded-2xl border border-dashed border-slate-700">
+            <p class="text-slate-200 text-base font-medium">No posts published by {{ user.username }} yet.</p>
+            <p class="text-slate-400 text-xs mt-1">Check back later or publish a new post!</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
