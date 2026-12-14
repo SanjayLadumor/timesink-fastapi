@@ -10,37 +10,35 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-[#090E1A] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/50 via-[#090E1A] to-[#050811] text-slate-100 min-h-screen flex flex-col font-sans antialiased">
-    <header class="bg-[#0D1326]/85 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-10">
+<body class="bg-[#EBE5D9] text-[#1D2428] min-h-screen flex flex-col font-sans antialiased">
+    <header class="bg-[#14262E] border-b border-[#0E1C22] sticky top-0 z-10 shadow-sm">
         <nav class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-            <a href="/" class="text-lg font-bold tracking-tight flex items-center gap-2.5 group">
-                <span class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-cyan-400/40 group-hover:ring-lime-400/70 transition shadow-md shadow-violet-950/50 flex-shrink-0 bg-[#0D1326]">
+            <a href="/" class="text-lg font-bold tracking-tight text-[#FFFDF8] flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#E2583E]/80 flex-shrink-0 bg-[#0D1326]">
                     <img src="/media/AppLogo.png" alt="TimeSink Logo" class="w-full h-full object-cover scale-[1.24]">
                 </span>
-                <span class="bg-gradient-to-r from-lime-300 via-cyan-300 to-violet-400 bg-clip-text text-transparent">
-                    TimeSink
-                </span>
+                <span>Time<span class="text-[#F4A261]">Sink</span></span>
             </a>
             <div id="navAuthArea" class="text-xs font-medium flex items-center">
                 <div id="authLoggedOut" class="flex items-center space-x-2.5">
                     <button type="button" id="openRegisterBtn" onclick="openRegisterModal()"
-                        class="text-slate-300 hover:text-white hover:bg-slate-800/80 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        class="text-[#D8E2E0] hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-lg transition cursor-pointer">
                         Register
                     </button>
                     <button type="button" id="openLoginBtn" onclick="openLoginModal()"
-                        class="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-semibold px-3.5 py-1.5 rounded-lg shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        class="bg-[#E2583E] hover:bg-[#CE4A31] text-white font-semibold px-4 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
                         Login
                     </button>
                 </div>
-                <div id="authLoggedIn" class="hidden flex items-center space-x-3">
+                <div id="authLoggedIn" class="hidden flex items-center space-x-2.5">
                     <a id="navUserLink" href="/"
-                        class="flex items-center gap-2 bg-slate-800/70 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 px-2.5 py-1 rounded-full text-slate-200 hover:text-white transition">
+                        class="flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 px-2.5 py-1 rounded-full text-[#FFFDF8] transition">
                         <img id="navUserAvatar" src="/static/profile_pics/default.jpg" alt="Profile"
-                            class="w-5 h-5 rounded-full object-cover ring-1 ring-cyan-400/40">
+                            class="w-5 h-5 rounded-full object-cover ring-1 ring-[#F4A261]">
                         <span id="navUsername" class="font-semibold"></span>
                     </a>
                     <button type="button" id="logoutBtn" onclick="logout()"
-                        class="text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 bg-slate-900/60 hover:bg-slate-800 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        class="text-[#D8E2E0] hover:text-white border border-white/20 hover:border-white/40 bg-transparent hover:bg-white/10 px-3 py-1.5 rounded-lg transition cursor-pointer">
                         Logout
                     </button>
                 </div>
@@ -52,70 +50,69 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-t border-slate-800/80 bg-[#0B1020] text-center py-4 text-xs text-slate-400">
+    <footer class="border-t border-[#0E1C22] bg-[#14262E] text-center py-4 text-xs text-[#9BB0AD]">
         <p>&copy; TimeSink &middot; Developed by Sanjay Ladumor for FUN</p>
     </footer>
 
     <!-- ==================== LOGIN MODAL ==================== -->
     <div id="loginModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity">
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0D1A20]/60 backdrop-blur-[2px] p-4 transition-opacity">
         <div onclick="event.stopPropagation()"
-            class="bg-[#11192E] w-full max-w-md rounded-2xl border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
-            <div class="bg-[#0B1020] border-b border-slate-800 px-6 py-4 flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50"></span>
+            class="bg-[#FFFDF8] w-full max-w-md rounded-2xl border border-[#D4CCB8] shadow-2xl overflow-hidden">
+            <div class="bg-[#14262E] px-6 py-4 flex items-center justify-between">
+                <h2 class="text-base font-bold text-[#FFFDF8]">
                     Login to TimeSink
                 </h2>
                 <button type="button" onclick="closeLoginModal()"
-                    class="text-slate-400 hover:text-white text-xl leading-none font-bold cursor-pointer">
+                    class="text-[#9BB0AD] hover:text-white text-xl leading-none font-bold cursor-pointer">
                     &times;
                 </button>
             </div>
 
             <form id="loginForm" class="p-6 space-y-4">
                 <div id="loginInfoBox"
-                    class="hidden bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs px-3.5 py-2.5 rounded-xl">
+                    class="hidden bg-[#E6F2F1] border border-[#99CCC8] text-[#0D4F4B] text-xs px-3.5 py-2.5 rounded-xl">
                 </div>
                 <div id="loginErrorBox"
-                    class="hidden bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5 rounded-xl">
+                    class="hidden bg-[#FDECE8] border border-[#F2B5A7] text-[#A8321C] text-xs px-3.5 py-2.5 rounded-xl">
                 </div>
 
                 <div>
                     <label for="loginEmail"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Email <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Email <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="email" id="loginEmail" name="email" required autocomplete="email"
                         placeholder="you@example.com"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
                 <div>
                     <label for="loginPassword"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Password <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Password <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
                         placeholder="Enter your password"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
-                <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+                <div class="flex items-center justify-between pt-1 text-xs text-[#646057]">
                     <span>Don't have an account?
                         <button type="button" onclick="switchToRegister()"
-                            class="text-cyan-400 hover:text-cyan-300 hover:underline font-semibold cursor-pointer">
+                            class="text-[#0F6E6E] hover:text-[#0A4E4E] hover:underline font-semibold cursor-pointer">
                             Register
                         </button>
                     </span>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E5DEC9]">
                     <button type="button" onclick="closeLoginModal()"
-                        class="px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition cursor-pointer">
+                        class="px-4 py-2 text-xs font-semibold text-[#4B5558] bg-[#F3EFE6] hover:bg-[#E7E1D3] border border-[#D4CCB8] rounded-xl transition cursor-pointer">
                         Cancel
                     </button>
                     <button type="submit" id="loginSubmitBtn"
-                        class="px-5 py-2 text-xs font-bold text-slate-950 bg-gradient-to-r from-lime-400 to-cyan-400 hover:from-lime-300 hover:to-cyan-300 rounded-xl shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        class="px-5 py-2 text-xs font-semibold text-white bg-[#E2583E] hover:bg-[#CE4A31] rounded-xl shadow-sm transition cursor-pointer">
                         Login
                     </button>
                 </div>
@@ -125,81 +122,94 @@
 
     <!-- ==================== REGISTER MODAL ==================== -->
     <div id="registerModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity">
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0D1A20]/60 backdrop-blur-[2px] p-4 transition-opacity">
         <div onclick="event.stopPropagation()"
-            class="bg-[#11192E] w-full max-w-md rounded-2xl border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
-            <div class="bg-[#0B1020] border-b border-slate-800 px-6 py-4 flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-sm shadow-violet-400/50"></span>
+            class="bg-[#FFFDF8] w-full max-w-md rounded-2xl border border-[#D4CCB8] shadow-2xl overflow-hidden">
+            <div class="bg-[#14262E] px-6 py-4 flex items-center justify-between">
+                <h2 class="text-base font-bold text-[#FFFDF8]">
                     Create TimeSink Account
                 </h2>
                 <button type="button" onclick="closeRegisterModal()"
-                    class="text-slate-400 hover:text-white text-xl leading-none font-bold cursor-pointer">
+                    class="text-[#9BB0AD] hover:text-white text-xl leading-none font-bold cursor-pointer">
                     &times;
                 </button>
             </div>
 
             <form id="registerForm" class="p-6 space-y-4">
                 <div id="registerErrorBox"
-                    class="hidden bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5 rounded-xl">
+                    class="hidden bg-[#FDECE8] border border-[#F2B5A7] text-[#A8321C] text-xs px-3.5 py-2.5 rounded-xl">
                 </div>
 
                 <div>
                     <label for="registerUsername"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Username <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Username <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="text" id="registerUsername" name="username" required minlength="1" maxlength="50"
                         autocomplete="username" placeholder="johndoe"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
                 <div>
                     <label for="registerEmail"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Email <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Email <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="email" id="registerEmail" name="email" required maxlength="120"
                         autocomplete="email" placeholder="you@example.com"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
                 <div>
                     <label for="registerPassword"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Password <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Password <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="password" id="registerPassword" name="password" required minlength="8"
                         autocomplete="new-password" placeholder="At least 8 characters"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
                 <div>
                     <label for="registerConfirmPassword"
-                        class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Confirm Password <span class="text-rose-400">*</span>
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Confirm Password <span class="text-[#E2583E]">*</span>
                     </label>
                     <input type="password" id="registerConfirmPassword" name="confirm_password" required minlength="8"
                         autocomplete="new-password" placeholder="Re-enter password"
-                        class="w-full px-3.5 py-2.5 bg-[#090E1A] border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:border-cyan-400">
+                        class="w-full px-3.5 py-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl text-sm text-[#1D2428] placeholder-[#8E8778] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/25 focus:border-[#0F6E6E]">
                 </div>
 
-                <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+                <div>
+                    <label for="registerPicture"
+                        class="block text-xs font-semibold uppercase tracking-wider text-[#4B5558] mb-1.5">
+                        Profile Picture <span class="text-[#8E8778] font-normal normal-case">(optional)</span>
+                    </label>
+                    <div class="flex items-center gap-3 p-2.5 bg-[#F6F2E9] border border-[#D4CCB8] rounded-xl">
+                        <img id="registerAvatarPreview" src="/static/profile_pics/default.jpg" alt="Preview"
+                            class="w-10 h-10 rounded-full object-cover ring-1 ring-[#D4CCB8] flex-shrink-0">
+                        <input type="file" id="registerPicture" name="picture"
+                            accept="image/jpeg,image/png,image/webp"
+                            class="block w-full text-xs text-[#4B5558] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#14262E] file:text-[#FFFDF8] hover:file:bg-[#1E3742] file:cursor-pointer cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-xs text-[#646057]">
                     <span>Already have an account?
                         <button type="button" onclick="switchToLogin()"
-                            class="text-cyan-400 hover:text-cyan-300 hover:underline font-semibold cursor-pointer">
+                            class="text-[#0F6E6E] hover:text-[#0A4E4E] hover:underline font-semibold cursor-pointer">
                             Login
                         </button>
                     </span>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E5DEC9]">
                     <button type="button" onclick="closeRegisterModal()"
-                        class="px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition cursor-pointer">
+                        class="px-4 py-2 text-xs font-semibold text-[#4B5558] bg-[#F3EFE6] hover:bg-[#E7E1D3] border border-[#D4CCB8] rounded-xl transition cursor-pointer">
                         Cancel
                     </button>
                     <button type="submit" id="registerSubmitBtn"
-                        class="px-5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 rounded-xl shadow-sm shadow-cyan-500/20 transition cursor-pointer">
+                        class="px-5 py-2 text-xs font-semibold text-white bg-[#0F6E6E] hover:bg-[#0B5555] rounded-xl shadow-sm transition cursor-pointer">
                         Register
                     </button>
                 </div>
@@ -286,6 +296,8 @@
             registerModal.classList.add("hidden");
             registerModal.classList.remove("flex");
             registerForm.reset();
+            const preview = document.getElementById("registerAvatarPreview");
+            if (preview) preview.src = "/static/profile_pics/default.jpg";
             registerErrorBox.classList.add("hidden");
             if (clearPending) {
                 pendingAuthCallback = null;
@@ -414,6 +426,46 @@
             }
         });
 
+        const registerPicInput = document.getElementById("registerPicture");
+        const registerAvatarPreview = document.getElementById("registerAvatarPreview");
+
+        if (registerPicInput && registerAvatarPreview) {
+            registerPicInput.addEventListener("change", () => {
+                const file = registerPicInput.files?.[0];
+                if (!file) {
+                    registerAvatarPreview.src = "/static/profile_pics/default.jpg";
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    registerAvatarPreview.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadProfilePicture(file) {
+            const token = getAuthToken();
+            if (!token) {
+                throw new Error("Please log in to update your profile picture.");
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                throw new Error("Image must be smaller than 5 MB.");
+            }
+            const formData = new FormData();
+            formData.append("file", file);
+            const response = await fetch("/api/users/me/picture", {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}` },
+                body: formData
+            });
+            if (!response.ok) {
+                const errData = await response.json().catch(() => null);
+                throw new Error(extractErrorMessage(errData, "Failed to upload profile picture."));
+            }
+            return await response.json();
+        }
+
         registerForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById("registerSubmitBtn");
@@ -423,6 +475,7 @@
             const email = document.getElementById("registerEmail").value.trim();
             const password = document.getElementById("registerPassword").value;
             const confirmPassword = document.getElementById("registerConfirmPassword").value;
+            const selectedPic = registerPicInput?.files?.[0] || null;
 
             if (password.length < 8) {
                 registerErrorBox.textContent = "Password must be at least 8 characters long.";
@@ -431,6 +484,11 @@
             }
             if (password !== confirmPassword) {
                 registerErrorBox.textContent = "Passwords do not match.";
+                registerErrorBox.classList.remove("hidden");
+                return;
+            }
+            if (selectedPic && selectedPic.size > 5 * 1024 * 1024) {
+                registerErrorBox.textContent = "Profile picture must be smaller than 5 MB.";
                 registerErrorBox.classList.remove("hidden");
                 return;
             }
@@ -453,7 +511,15 @@
                 }
 
                 // Automatically log in the newly registered user
-                const user = await loginWithCredentials(email, password);
+                let user = await loginWithCredentials(email, password);
+                if (selectedPic && user) {
+                    try {
+                        await uploadProfilePicture(selectedPic);
+                        user = await syncAuthState();
+                    } catch (uploadErr) {
+                        alert(uploadErr.message || "Account created, but profile picture upload failed.");
+                    }
+                }
                 const cb = pendingAuthCallback;
                 closeRegisterModal(true);
                 if (cb && user) cb(user);

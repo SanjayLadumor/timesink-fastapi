@@ -1,4 +1,7 @@
-from fastapi import status, HTTPException, Depends, APIRouter, Request, Response
+import base64
+from io import BytesIO
+from fastapi import status, HTTPException, Depends, APIRouter, Request, Response, File, UploadFile
+from PIL import Image, ImageOps, UnidentifiedImageError
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import select
 from .. import models
@@ -86,6 +89,81 @@ async def login_for_access_token(
 @router.get("/me", response_model=userPrivate)
 async def get_current_user(current_user: CurrentUser):
     """Get the currently authenticated user."""
+    return current_user
+
+
+MAX_PROFILE_IMAGE_BYTES = 5 * 1024 * 1024  # 5 MB
+ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
+
+
+def _process_profile_image(contents: bytes) -> str:
+    """Validate, orient, center-crop, and encode a profile picture as a compact JPEG data URL."""
+    try:
+        with Image.open(BytesIO(contents)) as raw_img:
+            oriented = ImageOps.exif_transpose(raw_img)
+            if oriented.mode in ("RGBA", "LA") or (
+                oriented.mode == "P" and "transparency" in oriented.info
+            ):
+                rgba = oriented.convert("RGBA")
+                background = Image.new("RGB", rgba.size, (255, 255, 255))
+                background.paste(rgba, mask=rgba.split()[3])
+                rgb_img = background
+            else:
+                rgb_img = oriented.convert("RGB")
+
+            cropped = ImageOps.fit(rgb_img, (256, 256), method=Image.Resampling.LANCZOS)
+            out_buf = BytesIO()
+            cropped.save(out_buf, format="JPEG", quality=82, optimize=True)
+    except (UnidentifiedImageError, OSError):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid image file.",
+        )
+
+    encoded = base64.b64encode(out_buf.getvalue()).decode("ascii")
+    return f"data:image/jpeg;base64,{encoded}"
+
+
+@router.post("/me/picture", response_model=userPrivate)
+async def upload_profile_picture(
+    current_user: CurrentUser,
+    file: UploadFile = File(...),
+    db: AsyncSession = Depends(get_db),
+):
+    """Upload and update the authenticated user's profile picture."""
+    if file.content_type not in ALLOWED_IMAGE_TYPES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only JPEG, PNG, and WebP images are allowed.",
+        )
+
+    contents = await file.read()
+    if not contents:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded file is empty.",
+        )
+    if len(contents) > MAX_PROFILE_IMAGE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Image must be smaller than 5 MB.",
+        )
+
+    current_user.image_file = _process_profile_image(contents)
+    await db.commit()
+    await db.refresh(current_user)
+    return current_user
+
+
+@router.delete("/me/picture", response_model=userPrivate)
+async def remove_profile_picture(
+    current_user: CurrentUser,
+    db: AsyncSession = Depends(get_db),
+):
+    """Reset the authenticated user's profile picture to the default image."""
+    current_user.image_file = None
+    await db.commit()
+    await db.refresh(current_user)
     return current_user
 
 
